@@ -29,7 +29,8 @@ const resolveEnvFile = (): string => {
 };
 
 const ENV_FILE = resolveEnvFile();
-dotenvConfig({ path: ENV_FILE });
+const { parsed: fileEnv } = dotenvConfig({ path: ENV_FILE });
+export const poolIdShadowedByEmptyEnv = process.env.POOL_ID === '' && Boolean(fileEnv?.POOL_ID?.trim());
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
